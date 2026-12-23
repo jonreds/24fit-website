@@ -5,7 +5,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { MapPin, ArrowRight, Clock } from "lucide-react";
-import { CLUBS } from "@/data/constants";
+import { ALL_CLUBS } from "@/data/constants";
 
 export function ClubsPreview() {
   const ref = useRef(null);
@@ -54,8 +54,8 @@ export function ClubsPreview() {
         </div>
 
         {/* Clubs Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {CLUBS.map((club, index) => (
+        <div className={`grid md:grid-cols-2 gap-8 ${ALL_CLUBS.length > 2 ? "lg:grid-cols-3" : ""}`}>
+          {ALL_CLUBS.map((club, index) => (
             <motion.div
               key={club.id}
               initial={{ opacity: 0, y: 30 }}
@@ -64,6 +64,19 @@ export function ClubsPreview() {
             >
               <Link href={`/palestre/${club.slug}`} className="group block">
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4">
+                  {club.comingSoon ? (
+                    <>
+                      <div className="w-full h-full bg-black flex items-center justify-center">
+                        <span className="text-[var(--brand)] font-black uppercase text-4xl md:text-5xl tracking-tight group-hover:scale-105 transition-transform duration-500">
+                          {club.city}
+                        </span>
+                      </div>
+                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase">
+                        Prossima apertura · {club.openingYear}
+                      </div>
+                    </>
+                  ) : (
+                  <>
                   {/* Club image */}
                   <img
                     src={index === 0
@@ -84,6 +97,8 @@ export function ClubsPreview() {
                     <Clock size={14} />
                     24/7
                   </div>
+                  </>
+                  )}
                 </div>
 
                 <h3 className="text-xl font-bold mb-2 group-hover:text-[var(--brand)] transition-colors">

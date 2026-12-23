@@ -23,12 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  // Dynamic club pages from API
+  // Dynamic club pages from API + sedi in arrivo (es. /palestre/viadana)
   const clubPages = clubs.map((club) => ({
     url: `${baseUrl}/palestre/${club.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: 0.7,
+    priority: club.comingSoon ? 0.8 : 0.7,
   }));
 
   return [...staticPages, ...clubPages];

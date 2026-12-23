@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CLUBS, NAV_LINKS, SOCIAL_LINKS, CONTACT } from "@/data/constants";
+import { ALL_CLUBS, CLUBS, NAV_LINKS, SOCIAL_LINKS, CONTACT } from "@/data/constants";
 
 // MapPin Filled Icon (with transparent center)
 const MapPinIcon = ({ size = 18 }: { size?: number }) => (
@@ -135,7 +135,7 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-lg mb-6 text-white">I Nostri Club</h4>
             <ul className="space-y-4">
-              {CLUBS.map((club) => (
+              {ALL_CLUBS.map((club) => (
                 <li key={club.id}>
                   <Link
                     href={`/palestre/${club.slug}`}
@@ -147,6 +147,11 @@ export function Footer() {
                         {club.name}
                       </span>
                       <span className="text-sm font-bold text-white">{club.city}</span>
+                      {club.comingSoon && (
+                        <span className="block mt-1 w-fit px-2 py-0.5 rounded-full bg-black text-white text-[11px] font-bold uppercase tracking-wide">
+                          Prossima apertura · {club.openingYear}
+                        </span>
+                      )}
                     </div>
                   </Link>
                 </li>

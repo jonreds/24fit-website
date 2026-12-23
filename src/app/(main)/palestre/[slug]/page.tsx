@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { fetchClubBySlug, getClubSlugs } from "@/lib/api";
 import { ClubDetail } from "@/components/sections/ClubDetail";
+import { ComingSoonClub } from "@/components/sections/ComingSoonClub";
 
 interface ClubPageProps {
   params: Promise<{ slug: string }>;
@@ -24,6 +25,30 @@ export async function generateMetadata({ params }: ClubPageProps): Promise<Metad
     };
   }
 
+  if (club.comingSoon) {
+    const title = `${club.name} — Prossima apertura ${club.openingYear}`;
+    const description = `Nuovo club 24FIT a ${club.city}, aperto 24/7. Entra gratis nella lista Founder: accesso prioritario e condizioni riservate ai primi iscritti.`;
+    const url = `https://24fit.it/palestre/${club.slug}`;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        type: "website",
+        locale: "it_IT",
+        siteName: "24FIT",
+        url,
+        title,
+        description,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+      },
+    };
+  }
+
   return {
     title: club.name,
     description: `Palestra ${club.name} a ${club.city}. Accesso 24/7, attrezzature all'avanguardia. ${club.fullAddress}`,
@@ -36,6 +61,10 @@ export default async function ClubPage({ params }: ClubPageProps) {
 
   if (!club) {
     notFound();
+  }
+
+  if (club.comingSoon) {
+    return <ComingSoonClub club={club} />;
   }
 
   return <ClubDetail club={club} />;

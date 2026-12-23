@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Menu, X, Download, Clock, MapPin, Users, Smartphone, Star, Zap, Heart, Gift, Trophy, Dumbbell, Flame, Sparkles, type LucideIcon } from "lucide-react";
-import { NAV_LINKS } from "@/data/constants";
+import { NAV_LINKS, COMING_SOON_CLUBS } from "@/data/constants";
 
 // Map icon names to components for banner
 const bannerIconMap: Record<string, LucideIcon> = {
@@ -31,6 +31,10 @@ export function Header() {
   const [appLinks, setAppLinks] = useState({ appStore: "", playStore: "" });
   const [banner, setBanner] = useState<BannerSettings | null>(null);
   const pathname = usePathname();
+
+  // Sulle pagine delle sedi in arrivo la CTA porta alla lista Founder, non all'acquisto
+  const isComingSoonPage = COMING_SOON_CLUBS.some((c) => pathname === `/palestre/${c.slug}`);
+  const ctaHref = isComingSoonPage ? "#lista-founder" : "/onboarding";
 
   // Check settings (Daily Pass, Banner, and App Coming Soon)
   useEffect(() => {
@@ -252,7 +256,7 @@ export function Header() {
               >
                 {appComingSoon ? (
                   <Link
-                    href="/onboarding"
+                    href={ctaHref}
                     className={`inline-flex items-center gap-2 font-bold text-xs uppercase tracking-wide py-2.5 px-5 rounded-full transition-all ${
                       isScrolled
                         ? "bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90"
@@ -261,7 +265,7 @@ export function Header() {
                         : "bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90"
                     }`}
                   >
-                    Iscriviti
+                    {isComingSoonPage ? "Lista Founder" : "Iscriviti"}
                   </Link>
                 ) : appLinks.appStore && appLinks.appStore !== "#" ? (
                   <Link
@@ -333,11 +337,11 @@ export function Header() {
             ))}
             <div className="pt-8 flex flex-col gap-4">
               <Link
-                href="/onboarding"
+                href={ctaHref}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="btn bg-white text-[var(--brand)] hover:bg-white/90 w-full justify-center text-lg font-bold py-4"
               >
-                Iscriviti oggi
+                {isComingSoonPage ? "Entra nella lista Founder" : "Iscriviti oggi"}
               </Link>
               {!appComingSoon && appLinks.appStore && appLinks.appStore !== "#" && (
                 <Link

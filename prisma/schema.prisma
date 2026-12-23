@@ -274,6 +274,22 @@ model contatti_nutrizione {
   @@index([created_at], map: "idx_nutrizione_created")
 }
 
+// Lista d'attesa / lead per sedi in arrivo (es. lista Founder Viadana)
+model leads {
+  id         Int      @id @default(autoincrement())
+  nome       String   @db.VarChar(100)
+  email      String   @db.VarChar(255)
+  telefono   String?  @db.VarChar(20)
+  sede       String   @default("viadana") @db.VarChar(50)
+  fonte      String?  @db.VarChar(255)
+  consenso   Boolean  @default(false)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+
+  @@unique([email, sede], map: "uniq_lead_email_sede")
+  @@index([sede], map: "idx_lead_sede")
+  @@index([created_at], map: "idx_lead_created")
+}
+
 model promozioni_struttura {
   id            Int       @id @default(autoincrement())
   piano_id      Int

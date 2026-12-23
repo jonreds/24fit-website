@@ -20,6 +20,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://24fit.it"),
   title: {
     default: "24FIT - Palestre 24 ore su 24",
     template: "%s | 24FIT",

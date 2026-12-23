@@ -21,6 +21,10 @@ export interface Club {
   };
   features: string[];
   images: string[];
+  /** Sede non ancora aperta: pagina "prossima apertura", niente orari/prezzi/acquisto */
+  comingSoon?: boolean;
+  /** Apertura prevista, SOLO l'anno (es. "2027"). Mai mese, stagione o data precisa. */
+  openingYear?: string;
 }
 
 export interface Plan {
@@ -43,7 +47,10 @@ export interface Plan {
 // CLUBS
 // ═══════════════════════════════════════════════════════════════
 
-export const CLUBS: Club[] = [
+// Tutte le sedi, comprese quelle in arrivo (comingSoon: true).
+// Per elenchi pubblici delle sedi usa ALL_CLUBS; CLUBS contiene solo le sedi
+// già aperte (usato da daily pass, onboarding/checkout e structured data).
+export const ALL_CLUBS: Club[] = [
   {
     id: "villafranca",
     slug: "villafranca",
@@ -106,7 +113,36 @@ export const CLUBS: Club[] = [
       "/images/clubs/castiglione-3.jpg",
     ],
   },
+  {
+    id: "viadana",
+    slug: "viadana",
+    name: "24FIT Viadana",
+    city: "Viadana",
+    province: "MN",
+    address: "Via Villa Santa Maria 114",
+    fullAddress: "Via Villa Santa Maria 114, Viadana (MN)",
+    phone: "",
+    landline: "0376 134 004",
+    email: "info@24fit.it",
+    receptionHours: "",
+    accessHours: "24/7",
+    // Coordinate non ancora definite: la mappa usa l'indirizzo
+    coordinates: {
+      lat: 0,
+      lng: 0,
+    },
+    features: [],
+    images: [],
+    comingSoon: true,
+    openingYear: "2027",
+  },
 ];
+
+/** Sedi aperte (acquistabili) */
+export const CLUBS: Club[] = ALL_CLUBS.filter((club) => !club.comingSoon);
+
+/** Sedi in arrivo */
+export const COMING_SOON_CLUBS: Club[] = ALL_CLUBS.filter((club) => club.comingSoon);
 
 // ═══════════════════════════════════════════════════════════════
 // SUBSCRIPTION PLANS

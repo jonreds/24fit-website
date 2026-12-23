@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Gift } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { COMING_SOON_CLUBS } from "@/data/constants";
 
 interface PopupSettings {
   popupEnabled: boolean;
@@ -18,6 +20,9 @@ interface PopupSettings {
 export function PromoPopup() {
   const [isVisible, setIsVisible] = useState(false);
   const [settings, setSettings] = useState<PopupSettings | null>(null);
+  const pathname = usePathname();
+  // Niente popup promo sulle pagine delle sedi in arrivo
+  const isComingSoonPage = COMING_SOON_CLUBS.some((c) => pathname === `/palestre/${c.slug}`);
 
   useEffect(() => {
     // Fetch settings from API
@@ -53,7 +58,7 @@ export function PromoPopup() {
   };
 
   // Don't render if settings not loaded or popup disabled
-  if (!settings || !settings.popupEnabled) {
+  if (!settings || !settings.popupEnabled || isComingSoonPage) {
     return null;
   }
 

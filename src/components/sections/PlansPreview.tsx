@@ -6,7 +6,7 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Check, Star } from "lucide-react";
 import { PLANS, type Plan } from "@/data/constants";
-import { fetchPublicPlans, type Plan as APIPlan } from "@/lib/api";
+import { fetchPublicPlans, getDisplayPromoPrice, type Plan as APIPlan } from "@/lib/api";
 
 interface PlansPreviewProps {
   hideHeader?: boolean;
@@ -118,18 +118,18 @@ export function PlansPreview({ hideHeader = false, hideDailyPass = false, isAbbo
 
   // Card content component (shared between mobile and desktop)
   const CardContent = ({ plan }: { plan: APIPlan | Plan }) => {
-    // Check if this plan has an active promo (from API)
-    const promoPrice = 'promoPrice' in plan ? plan.promoPrice : null;
-    const promoActive = 'promoActive' in plan ? plan.promoActive : false;
-    const promoText = 'promoText' in plan ? plan.promoText : null;
-    const hasPromo = promoActive && promoText;
+    // Promo mostrata SOLO se attiva e con prezzo valido < prezzo pieno
+    // (fonte di verità: vedi normalizePlanPromo in src/lib/api.ts)
+    const promoPrice = getDisplayPromoPrice(plan);
+    const promoText = promoPrice != null && 'promoText' in plan ? plan.promoText : null;
+    const hasPromo = !!promoText;
 
     return (
     <>
       {/* Promo banner - sfondo nero */}
       {hasPromo && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black text-white text-xs font-bold">
-          {plan.promoText}
+          {promoText}
         </div>
       )}
 

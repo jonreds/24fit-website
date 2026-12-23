@@ -13,6 +13,45 @@ const WhatsAppIcon = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+// Card per sede in arrivo: niente orari, prezzi o contatti
+function ComingSoonCard({ club }: { club: Club }) {
+  return (
+    <Link
+      href={`/palestre/${club.slug}`}
+      className="group flex flex-col h-full bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow"
+    >
+      <div className="relative aspect-video overflow-hidden bg-black flex items-center justify-center">
+        <span className="text-[var(--brand)] font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
+          {club.city}
+        </span>
+        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase">
+          Prossima apertura · {club.openingYear}
+        </div>
+      </div>
+      <div className="p-6 flex-1 flex flex-col">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold group-hover:text-[var(--brand)] transition-colors">
+              {club.name}
+            </h2>
+            <div className="flex items-center gap-2 text-gray-500 mt-1">
+              <MapPin size={16} className="text-[var(--brand)]" />
+              <span>{club.fullAddress}</span>
+            </div>
+          </div>
+          <ArrowRight
+            size={24}
+            className="text-gray-300 group-hover:text-[var(--brand)] group-hover:translate-x-1 transition-all"
+          />
+        </div>
+        <div className="mt-4 pt-4 border-t border-gray-200 text-sm font-bold uppercase text-black">
+          Entra nella lista Founder →
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 interface PalestreContentProps {
   clubs: Club[];
 }
@@ -51,6 +90,9 @@ export function PalestreContent({ clubs }: PalestreContentProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
+                {club.comingSoon ? (
+                  <ComingSoonCard club={club} />
+                ) : (
                 <Link
                   href={`/palestre/${club.slug}`}
                   className="group block bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow"
@@ -111,6 +153,7 @@ export function PalestreContent({ clubs }: PalestreContentProps) {
                     </div>
                   </div>
                 </Link>
+                )}
               </motion.div>
             ))}
           </div>
@@ -131,7 +174,14 @@ export function PalestreContent({ clubs }: PalestreContentProps) {
           <div className="grid md:grid-cols-2 gap-6">
             {clubs.map((club) => (
               <div key={club.id} className="space-y-3">
-                <h3 className="font-bold text-lg">{club.name}</h3>
+                <h3 className="font-bold text-lg">
+                  {club.name}
+                  {club.comingSoon && (
+                    <span className="ml-2 align-middle inline-block px-2 py-0.5 rounded-full bg-[var(--brand)] text-white text-xs font-bold uppercase">
+                      Prossima apertura · {club.openingYear}
+                    </span>
+                  )}
+                </h3>
                 <div className="aspect-video rounded-2xl overflow-hidden shadow-lg">
                   <GoogleMapEmbed address={club.fullAddress} />
                 </div>

@@ -4,6 +4,58 @@ import { verifyAdminToken, ROLE_HIERARCHY } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
+// ═══════════════════════════════════════════════════════════════
+// PROMO PIANI — FONTE DI VERITÀ
+// L'unico interruttore è `promo_attiva`. I campi accessori (promo_prezzo =
+// "prezzo scontato", promo_nome = "testo promo"; il badge promo sul sito è il
+// testo promo) valgono SOLO se promo_attiva è true:
+//   - promo_attiva = false → promo_prezzo e promo_nome vengono SEMPRE azzerati
+//   - promo_attiva = true  → promo_prezzo obbligatorio, > 0 e < prezzo pieno
+// Accettati anche gli alias prezzo_scontato / testo_promo.
+// Il sito applica la stessa regola in visualizzazione: normalizePlanPromo()
+// in src/lib/api.ts.
+// ═══════════════════════════════════════════════════════════════
+
+type PromoResult =
+  | { ok: true; promo_attiva: boolean; promo_prezzo: number | null; promo_nome: string | null }
+  | { ok: false; message: string };
+
+function parsePromoPrice(value: unknown): number | null {
+  if (value === undefined || value === null || value === '') return null;
+  const n = typeof value === 'number' ? value : parseFloat(String(value).replace(',', '.'));
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function resolvePromo(params: {
+  promoAttiva: unknown;
+  promoPrezzo: unknown;
+  promoNome: unknown;
+  prezzo: number;
+}): PromoResult {
+  const attiva = params.promoAttiva === true || params.promoAttiva === 'true' || params.promoAttiva === 1;
+
+  if (!attiva) {
+    return { ok: true, promo_attiva: false, promo_prezzo: null, promo_nome: null };
+  }
+
+  const promoPrezzo = parsePromoPrice(params.promoPrezzo);
+  if (promoPrezzo === null || Number.isNaN(promoPrezzo)) {
+    return { ok: false, message: 'Promo attiva senza prezzo scontato: inserisci il prezzo scontato o disattiva la promo.' };
+  }
+  if (promoPrezzo <= 0) {
+    return { ok: false, message: 'Il prezzo scontato deve essere maggiore di 0.' };
+  }
+  if (!Number.isFinite(params.prezzo) || promoPrezzo >= params.prezzo) {
+    return {
+      ok: false,
+      message: `Il prezzo scontato (${promoPrezzo}€) deve essere inferiore al prezzo pieno (${params.prezzo}€).`,
+    };
+  }
+
+  const nome = typeof params.promoNome === 'string' ? params.promoNome.trim() : '';
+  return { ok: true, promo_attiva: true, promo_prezzo: promoPrezzo, promo_nome: nome || null };
+}
+
 // GET - List all plans
 export async function GET(request: NextRequest) {
   const auth = await verifyAdminToken(request);
@@ -76,8 +128,8 @@ export async function POST(request: NextRequest) {
       giorni_pausa_inclusi = 0,
       pausa_minima_giorni = 3,
       promo_attiva = false,
-      promo_nome,
-      promo_prezzo,
+      promo_nome = body.testo_promo,
+      promo_prezzo = body.prezzo_scontato,
       popolare = false,
       features,
       ordine = 0,
@@ -97,6 +149,16 @@ export async function POST(request: NextRequest) {
     const prezzoTotale = prezzoDecimal + quotaDecimal;
     const prezzoMensile = prezzoDecimal / durata_mesi;
 
+    const promo = resolvePromo({
+      promoAttiva: promo_attiva,
+      promoPrezzo: promo_prezzo,
+      promoNome: promo_nome,
+      prezzo: prezzoDecimal,
+    });
+    if (!promo.ok) {
+      return NextResponse.json({ success: false, message: promo.message }, { status: 400 });
+    }
+
     const piano = await prisma.piani.create({
       data: {
         nome,
@@ -108,9 +170,9 @@ export async function POST(request: NextRequest) {
         prezzo_totale: prezzoTotale,
         giorni_pausa_inclusi,
         pausa_minima_giorni,
-        promo_attiva,
-        promo_nome: promo_attiva ? promo_nome : null,
-        promo_prezzo: promo_attiva && promo_prezzo ? parseFloat(promo_prezzo) : null,
+        promo_attiva: promo.promo_attiva,
+        promo_nome: promo.promo_nome,
+        promo_prezzo: promo.promo_prezzo,
         popolare,
         features: features || null,
         ordine,
@@ -191,16 +253,32 @@ export async function PUT(request: NextRequest) {
     if (updateFields.pausa_minima_giorni !== undefined) {
       updateData.pausa_minima_giorni = updateFields.pausa_minima_giorni;
     }
-    if (updateFields.promo_attiva !== undefined) {
-      updateData.promo_attiva = updateFields.promo_attiva;
-      if (!updateFields.promo_attiva) {
-        updateData.promo_nome = null;
-        updateData.promo_prezzo = null;
+    // Promo: stato finale = campi inviati, altrimenti valori già salvati.
+    // Validato sempre, così non restano mai campi promo "orfani".
+    {
+      const pick = (...keys: string[]) => {
+        for (const k of keys) if (updateFields[k] !== undefined) return { set: true, value: updateFields[k] };
+        return { set: false, value: undefined as unknown };
+      };
+      const attivaIn = pick('promo_attiva');
+      const prezzoPromoIn = pick('promo_prezzo', 'prezzo_scontato');
+      const nomeIn = pick('promo_nome', 'testo_promo');
+      const prezzoPieno = updateData.prezzo !== undefined
+        ? (updateData.prezzo as number)
+        : Number(existingPlan.prezzo);
+
+      const promo = resolvePromo({
+        promoAttiva: attivaIn.set ? attivaIn.value : existingPlan.promo_attiva,
+        promoPrezzo: prezzoPromoIn.set ? prezzoPromoIn.value : existingPlan.promo_prezzo?.toString(),
+        promoNome: nomeIn.set ? nomeIn.value : existingPlan.promo_nome,
+        prezzo: prezzoPieno,
+      });
+      if (!promo.ok) {
+        return NextResponse.json({ success: false, message: promo.message }, { status: 400 });
       }
-    }
-    if (updateFields.promo_nome !== undefined) updateData.promo_nome = updateFields.promo_nome;
-    if (updateFields.promo_prezzo !== undefined) {
-      updateData.promo_prezzo = updateFields.promo_prezzo ? parseFloat(updateFields.promo_prezzo) : null;
+      updateData.promo_attiva = promo.promo_attiva;
+      updateData.promo_prezzo = promo.promo_prezzo;
+      updateData.promo_nome = promo.promo_nome;
     }
     if (updateFields.popolare !== undefined) updateData.popolare = updateFields.popolare;
     if (updateFields.in_evidenza !== undefined) {

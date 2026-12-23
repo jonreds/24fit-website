@@ -44,6 +44,73 @@ export interface APIPiano {
   ordine: number;
 }
 
+// ═══════════════════════════════════════════════════════════════
+// PROMO PIANI — FONTE DI VERITÀ
+// ───────────────────────────────────────────────────────────────
+// L'interruttore è SOLO `promo_attiva` (promoActive). Gli altri campi promo
+// (prezzo scontato: promo_prezzo / prezzo_scontato / prezzo_promo; testo:
+// promo_nome / testo_promo; badge "promo") sono dati accessori e NON devono
+// mai bastare da soli a mostrare una promo.
+//
+// - Lato salvataggio (/api/dashboard/piani): con promo_attiva = false i campi
+//   accessori vengono sempre azzerati; con promo_attiva = true il prezzo
+//   scontato è obbligatorio, > 0 e < prezzo pieno.
+// - Lato sito: si passa SEMPRE da normalizePlanPromo(). Il prezzo barrato si
+//   mostra solo se promoActive è true E promoPrice è valido (> 0) e inferiore
+//   al prezzo pieno; in tutti gli altri casi si mostra solo il prezzo pieno e
+//   testo/badge promo vengono scartati.
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Normalizza i campi promo di un piano (prezzi TOTALI, iscrizione inclusa).
+ * Restituisce una promo coerente o nessuna promo.
+ */
+export function normalizePlanPromo(input: {
+  promoActive?: boolean | null;
+  promoPrice?: number | string | null;
+  fullPrice: number;
+  promoText?: string | null;
+  badge?: string | null;
+}): { promoActive: boolean; promoPrice: number | null; promoText?: string; badge?: string } {
+  const promoPrice = input.promoPrice == null || input.promoPrice === "" ? NaN : Number(input.promoPrice);
+  const isPromoBadge = typeof input.badge === "string" && input.badge.trim().toLowerCase() === "promo";
+  const valid =
+    input.promoActive === true &&
+    Number.isFinite(promoPrice) &&
+    promoPrice > 0 &&
+    Number.isFinite(input.fullPrice) &&
+    promoPrice < input.fullPrice;
+
+  if (!valid) {
+    return {
+      promoActive: false,
+      promoPrice: null,
+      promoText: undefined,
+      badge: isPromoBadge ? undefined : input.badge || undefined,
+    };
+  }
+
+  return {
+    promoActive: true,
+    promoPrice,
+    promoText: input.promoText?.trim() || undefined,
+    badge: input.badge || undefined,
+  };
+}
+
+/** Prezzo promo da mostrare (barrando il prezzo pieno), oppure null. */
+export function getDisplayPromoPrice(plan: {
+  price: number;
+  promoActive?: boolean | null;
+  promoPrice?: number | null;
+}): number | null {
+  return normalizePlanPromo({
+    promoActive: plan.promoActive,
+    promoPrice: plan.promoPrice,
+    fullPrice: plan.price,
+  }).promoPrice;
+}
+
 export interface Plan {
   id: string;
   name: string;
@@ -56,7 +123,7 @@ export interface Plan {
   features: string[];
   promoActive?: boolean;
   promoText?: string;
-  promoPrice?: number; // Prezzo promozionale (quando promo è attiva)
+  promoPrice?: number; // Prezzo promozionale totale (solo se promo valida, vedi normalizePlanPromo)
   ctaText?: string;
   priceNote?: string;
 }
@@ -100,6 +167,17 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
           ? Math.round((piano.price - (piano.activationFee || 0)) / piano.duration)
           : piano.pricePerMonth;
 
+        const promo = normalizePlanPromo({
+          promoActive: piano.promoActive,
+          // promoPrice dall'API è il prezzo abbonamento: si aggiunge l'iscrizione
+          promoPrice: piano.promoPrice != null && piano.promoPrice !== ""
+            ? Number(piano.promoPrice) + (Number(piano.activationFee) || 0)
+            : null,
+          fullPrice: Number(piano.price),
+          promoText: piano.promoText,
+          badge: piano.badge,
+        });
+
         return {
           id: piano.id,
           name: piano.name,
@@ -108,18 +186,16 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
           pricePerMonth: calculatedPricePerMonth,
           activationFee: piano.activationFee,
           popular: piano.popular || piano.featured,
-          badge: piano.badge,
+          badge: promo.badge,
           features: piano.features || [
             "Accesso 24/7",
             "Un abbonamento più sedi",
             "Niente code",
             "Docce gratuite",
           ],
-          promoActive: piano.promoActive,
-          promoText: piano.promoText,
-          promoPrice: piano.promoActive && piano.promoPrice
-            ? piano.promoPrice + piano.activationFee
-            : null,
+          promoActive: promo.promoActive,
+          promoText: promo.promoText,
+          promoPrice: promo.promoPrice ?? undefined,
           ctaText: piano.ctaText,
           priceNote: piano.priceNote,
         };
@@ -129,7 +205,8 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
       const durationMonths = piano.durata_mesi || Math.round(piano.durata_giorni / 30);
       const prezzoAbbonamento = parseFloat(piano.prezzo) || 0;
       const quotaIscrizione = parseFloat(piano.quota_iscrizione) || 0;
-      const prezzoPromo = piano.prezzo_promo != null ? parseFloat(piano.prezzo_promo) : null;
+      const prezzoPromoRaw = piano.prezzo_promo ?? piano.prezzo_scontato ?? piano.promo_prezzo;
+      const prezzoPromo = prezzoPromoRaw != null && prezzoPromoRaw !== "" ? parseFloat(prezzoPromoRaw) : null;
       // Always calculate from actual price/duration — prezzo_per_mese from API can be stale
       const pricePerMonth = durationMonths > 0
         ? Math.round(prezzoAbbonamento / durationMonths)
@@ -137,10 +214,14 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
 
       // Prezzo originale (sempre prezzo + quota, senza promo)
       const prezzoOriginale = prezzoAbbonamento + quotaIscrizione;
-      // Prezzo promo totale (se promo attiva)
-      const prezzoPromoTotale = piano.promo_attiva && prezzoPromo != null
-        ? prezzoPromo + quotaIscrizione
-        : null;
+      // Promo normalizzata: prezzo barrato solo se promo attiva e prezzo valido
+      const promo = normalizePlanPromo({
+        promoActive: piano.promo_attiva === true || piano.promo_attiva === 1,
+        promoPrice: prezzoPromo != null ? prezzoPromo + quotaIscrizione : null,
+        fullPrice: prezzoOriginale,
+        promoText: piano.testo_promo ?? piano.promo_nome,
+        badge: piano.badge,
+      });
 
       return {
         id: piano.id,
@@ -151,11 +232,11 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
         pricePerMonth: pricePerMonth,
         activationFee: quotaIscrizione,
         popular: piano.evidenziato,
-        badge: piano.badge === 'popolare' ? 'Più scelto' :
-               piano.badge === 'best_value' ? 'più conveniente' :
-               piano.badge === 'nuovo' ? 'Nuovo' :
-               piano.badge === 'promo' ? 'Promo' :
-               piano.badge || undefined,
+        badge: promo.badge === 'popolare' ? 'Più scelto' :
+               promo.badge === 'best_value' ? 'più conveniente' :
+               promo.badge === 'nuovo' ? 'Nuovo' :
+               promo.badge === 'promo' ? 'Promo' :
+               promo.badge || undefined,
         // Map servizi_inclusi to readable labels + custom perks
         features: (() => {
           // Standard services from servizi_inclusi
@@ -176,10 +257,10 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
 
           return [...standardFeatures, ...customFeatures];
         })(),
-        promoActive: piano.promo_attiva,
-        promoText: piano.testo_promo,
-        // promoPrice è il prezzo promozionale totale (prezzo_promo + quota)
-        promoPrice: prezzoPromoTotale,
+        promoActive: promo.promoActive,
+        promoText: promo.promoText,
+        // promoPrice è il prezzo promozionale totale (prezzo_promo + quota), null se promo non valida
+        promoPrice: promo.promoPrice ?? undefined,
         ctaText: piano.testo_cta,
         priceNote: piano.note_prezzo,
       };
@@ -196,7 +277,17 @@ export async function fetchPublicPlans(strutturaId?: string): Promise<Plan[]> {
 // CLUBS / STRUTTURE API
 // ═══════════════════════════════════════════════════════════════
 
-import { Club, CLUBS as FALLBACK_CLUBS } from "@/data/constants";
+import { Club, CLUBS as FALLBACK_CLUBS, COMING_SOON_CLUBS } from "@/data/constants";
+
+/**
+ * Aggiunge le sedi in arrivo (definite in constants.ts) all'elenco sedi.
+ * Finché una sede ha comingSoon: true, la versione in constants ha la
+ * precedenza su un'eventuale struttura omonima restituita dall'API.
+ */
+function withComingSoonClubs(clubs: Club[]): Club[] {
+  const comingSoonSlugs = new Set(COMING_SOON_CLUBS.map((c) => c.slug));
+  return [...clubs.filter((c) => !comingSoonSlugs.has(c.slug)), ...COMING_SOON_CLUBS];
+}
 
 // API response type for strutture
 interface StrutturaAPI {
@@ -321,11 +412,15 @@ function convertStrutturaToClub(struttura: StrutturaAPI): Club {
 }
 
 /**
- * Fetch clubs from API
+ * Fetch clubs from API (+ sedi in arrivo da constants)
  * Uses ISR (Incremental Static Regeneration) for caching
  * Falls back to hardcoded CLUBS on error
  */
 export async function fetchClubs(): Promise<Club[]> {
+  return withComingSoonClubs(await fetchOpenClubs());
+}
+
+async function fetchOpenClubs(): Promise<Club[]> {
   try {
     const url = `${API_BASE_URL}/api/strutture?sito=true`;
 
