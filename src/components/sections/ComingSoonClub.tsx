@@ -102,7 +102,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
 
             <a
               href="#i-primi"
-              className="btn bg-white !text-brand-orange hover:bg-white/90 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,0,0,0.15)] w-full sm:w-auto !px-6 sm:!px-10 text-center"
+              className="btn bg-white text-[var(--brand)] hover:bg-white/90 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg w-full sm:w-auto !px-6 sm:!px-10 text-center"
             >
               Entra tra i primi
               <ArrowRight size={18} />

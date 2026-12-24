@@ -48,7 +48,7 @@ export function NewOpening() {
                   Un nuovo club 24FIT, aperto 24/7. Lascia il tuo contatto e sii tra i primi ad allenarti.
                 </p>
 
-                <Link href={`/palestre/${club.slug}`} className="btn btn-orange mt-8 w-full sm:w-auto !px-6 sm:!px-10 text-center">
+                <Link href={`/palestre/${club.slug}`} className="btn btn-primary mt-8 w-full sm:w-auto !px-6 sm:!px-10 text-center">
                   Entra tra i primi
                   <ArrowRight size={18} />
                 </Link>
