@@ -30,7 +30,7 @@ const HIGHLIGHTS = [
   { icon: Network, title: "Un abbonamento, più sedi", text: "Con un solo abbonamento ti alleni in tutti i club 24FIT." },
 ];
 
-const FOUNDER_PERKS = [
+const PERKS = [
   "Accesso prioritario: sai tutto prima degli altri",
   "Condizioni riservate ai primi iscritti",
   "Aggiornamenti in anteprima sull'apertura",
@@ -45,7 +45,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
   const faqs = [
     {
       q: "Quando aprite?",
-      a: `L'apertura è prevista nel ${year}. Entra nella lista Founder: sarai tra i primi a sapere la data.`,
+      a: `L'apertura è prevista nel ${year}. Lascia il tuo contatto: sarai tra i primi a sapere la data.`,
     },
     {
       q: "Dove siete?",
@@ -57,7 +57,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
       a: "Accesso 24 ore su 24, 365 giorni l'anno, con badge o telefono. E con un solo abbonamento ti alleni in tutti i club 24FIT.",
     },
     {
-      q: "La lista Founder mi impegna a qualcosa?",
+      q: "Entrare tra i primi mi impegna a qualcosa?",
       a: "No. Iscriverti è gratis e non ti obbliga a niente: ti avvisiamo prima di tutti e decidi tu.",
     },
   ];
@@ -81,8 +81,8 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
             transition={{ duration: 0.5 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black text-white text-sm font-bold uppercase tracking-wider mb-6">
-              <span className="w-2 h-2 rounded-full bg-[var(--brand)] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-brand-orange text-sm font-bold uppercase tracking-wider mb-6">
+              <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
               Prossima apertura · {year}
             </div>
 
@@ -99,8 +99,11 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
               <span>{club.fullAddress}</span>
             </div>
 
-            <a href="#lista-founder" className="btn btn-dark w-full sm:w-auto !px-6 sm:!px-10 text-center">
-              Entra nella lista Founder
+            <a
+              href="#i-primi"
+              className="btn bg-white !text-brand-orange hover:bg-white/90 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,0,0,0.15)] w-full sm:w-auto !px-6 sm:!px-10 text-center"
+            >
+              Entra tra i primi
               <ArrowRight size={18} />
             </a>
           </motion.div>
@@ -140,7 +143,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
                 <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white flex items-center justify-center mb-4">
                   <item.icon size={22} />
                 </div>
-                <h3 className="text-lg font-bold uppercase mb-2">{item.title}</h3>
+                <h3 className="!text-lg xl:!text-xl !leading-tight font-bold uppercase mb-2">{item.title}</h3>
                 <p className="text-gray-600 text-sm">{item.text}</p>
               </motion.div>
             ))}
@@ -148,14 +151,14 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
         </div>
       </section>
 
-      {/* LISTA FOUNDER */}
-      <section id="lista-founder" className="bg-gray-50 scroll-mt-24">
+      {/* I PRIMI */}
+      <section id="i-primi" className="bg-gray-50 scroll-mt-24">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase tracking-wider mb-6">
                 <Crown size={16} />
-                Lista Founder
+                I primi
               </div>
               <h2 className="text-gray-900 uppercase mb-6">
                 I primi a entrare.
@@ -163,11 +166,11 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
                 <span className="text-[var(--brand)]">Sempre.</span>
               </h2>
               <p className="text-gray-600 text-lg mb-8">
-                Lascia il tuo contatto ed entra nella lista Founder di 24FIT {city}. Prima dell&apos;apertura
-                ti scriviamo noi: accesso prioritario e vantaggi riservati a chi c&apos;era dall&apos;inizio.
+                Lascia il tuo contatto: prima dell&apos;apertura di 24FIT {city} ti scriviamo noi. Accesso
+                prioritario e vantaggi riservati a chi c&apos;era dall&apos;inizio.
               </p>
               <ul className="space-y-4">
-                {FOUNDER_PERKS.map((perk) => (
+                {PERKS.map((perk) => (
                   <li key={perk} className="flex items-center gap-3 font-semibold text-gray-900">
                     <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--brand)] text-white flex items-center justify-center">
                       <Check size={14} strokeWidth={3} />
@@ -178,7 +181,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
               </ul>
             </div>
 
-            <FounderForm sede={club.slug} />
+            <SignupForm sede={club.slug} />
           </div>
         </div>
       </section>
@@ -220,8 +223,8 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
           </div>
 
           <div className="text-center mt-12">
-            <a href="#lista-founder" className="btn btn-primary">
-              Entra nella lista Founder
+            <a href="#i-primi" className="btn btn-primary">
+              Entra tra i primi
               <ArrowRight size={18} />
             </a>
           </div>
@@ -232,12 +235,12 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// FORM LISTA FOUNDER
+// FORM "I PRIMI"
 // ═══════════════════════════════════════════════════════════════
 
 type FieldErrors = Partial<Record<"nome" | "email" | "telefono" | "consenso", string>>;
 
-function FounderForm({ sede }: { sede: string }) {
+function SignupForm({ sede }: { sede: string }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
@@ -308,7 +311,7 @@ function FounderForm({ sede }: { sede: string }) {
         </div>
         <h3 className="text-white uppercase text-3xl font-black mb-3">Sei dentro.</h3>
         <p className="text-white text-lg font-semibold">Ti avvisiamo prima di tutti.</p>
-        <p className="text-white/90 mt-4">Benvenuto nella lista Founder. Ci vediamo in palestra.</p>
+        <p className="text-white/90 mt-4">Sei tra i primi. Ci vediamo in palestra.</p>
       </motion.div>
     );
   }
@@ -343,9 +346,9 @@ function FounderForm({ sede }: { sede: string }) {
 
       <div className="space-y-4">
         <div>
-          <label htmlFor="founder-nome" className="block text-sm font-bold text-gray-900 mb-1.5">Nome *</label>
+          <label htmlFor="primi-nome" className="block text-sm font-bold text-gray-900 mb-1.5">Nome *</label>
           <input
-            id="founder-nome"
+            id="primi-nome"
             type="text"
             autoComplete="name"
             value={nome}
@@ -358,9 +361,9 @@ function FounderForm({ sede }: { sede: string }) {
         </div>
 
         <div>
-          <label htmlFor="founder-email" className="block text-sm font-bold text-gray-900 mb-1.5">Email *</label>
+          <label htmlFor="primi-email" className="block text-sm font-bold text-gray-900 mb-1.5">Email *</label>
           <input
-            id="founder-email"
+            id="primi-email"
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -374,11 +377,11 @@ function FounderForm({ sede }: { sede: string }) {
         </div>
 
         <div>
-          <label htmlFor="founder-telefono" className="block text-sm font-bold text-gray-900 mb-1.5">
+          <label htmlFor="primi-telefono" className="block text-sm font-bold text-gray-900 mb-1.5">
             Telefono <span className="font-medium text-gray-500">(facoltativo)</span>
           </label>
           <input
-            id="founder-telefono"
+            id="primi-telefono"
             type="tel"
             inputMode="tel"
             autoComplete="tel"
@@ -429,7 +432,7 @@ function FounderForm({ sede }: { sede: string }) {
           </>
         ) : (
           <>
-            Entra nella lista Founder
+            Entra tra i primi
             <ArrowRight size={18} />
           </>
         )}

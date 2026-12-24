@@ -274,7 +274,7 @@ model contatti_nutrizione {
   @@index([created_at], map: "idx_nutrizione_created")
 }
 
-// Lista d'attesa / lead per sedi in arrivo (es. lista Founder Viadana)
+// Lista d'attesa / lead per sedi in arrivo (es. "I primi" Viadana)
 model leads {
   id         Int      @id @default(autoincrement())
   nome       String   @db.VarChar(100)

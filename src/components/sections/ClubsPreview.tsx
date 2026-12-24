@@ -74,7 +74,7 @@ export function ClubsPreview() {
                           {club.city}
                         </span>
                       </div>
-                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black text-white text-xs font-bold uppercase">
+                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white text-brand-orange text-xs font-bold uppercase">
                         Prossima apertura · {club.openingYear}
                       </div>
                     </>

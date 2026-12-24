@@ -32,9 +32,9 @@ export function Header() {
   const [banner, setBanner] = useState<BannerSettings | null>(null);
   const pathname = usePathname();
 
-  // Sulle pagine delle sedi in arrivo la CTA porta alla lista Founder, non all'acquisto
+  // Sulle pagine delle sedi in arrivo la CTA porta all'iscrizione "I primi", non all'acquisto
   const isComingSoonPage = COMING_SOON_CLUBS.some((c) => pathname === `/palestre/${c.slug}`);
-  const ctaHref = isComingSoonPage ? "#lista-founder" : "/onboarding";
+  const ctaHref = isComingSoonPage ? "#i-primi" : "/onboarding";
 
   // Check settings (Daily Pass, Banner, and App Coming Soon)
   useEffect(() => {
@@ -265,7 +265,7 @@ export function Header() {
                         : "bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90"
                     }`}
                   >
-                    {isComingSoonPage ? "Lista Founder" : "Iscriviti"}
+                    {isComingSoonPage ? "Entra tra i primi" : "Iscriviti"}
                   </Link>
                 ) : appLinks.appStore && appLinks.appStore !== "#" ? (
                   <Link
@@ -341,7 +341,7 @@ export function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="btn bg-white text-[var(--brand)] hover:bg-white/90 w-full justify-center text-lg font-bold py-4"
               >
-                {isComingSoonPage ? "Entra nella lista Founder" : "Iscriviti oggi"}
+                {isComingSoonPage ? "Entra tra i primi" : "Iscriviti oggi"}
               </Link>
               {!appComingSoon && appLinks.appStore && appLinks.appStore !== "#" && (
                 <Link

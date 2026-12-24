@@ -139,20 +139,19 @@ export function Footer() {
                 <li key={club.id}>
                   <Link
                     href={`/palestre/${club.slug}`}
-                    className="group inline-flex items-start gap-3 text-white font-bold transition-all duration-300 hover:-translate-y-1 hover:underline underline-offset-4 decoration-2"
+                    className="group inline-flex flex-col text-white font-bold no-underline transition-all duration-300 hover:-translate-y-1"
                   >
-                    <MapPinIcon size={18} />
-                    <div>
-                      <span className="block font-bold text-white">
-                        {club.name}
+                    <span className="inline-flex items-center gap-3">
+                      <span className="shrink-0 flex">
+                        <MapPinIcon size={18} />
                       </span>
-                      <span className="text-sm font-bold text-white">{club.city}</span>
-                      {club.comingSoon && (
-                        <span className="block mt-1 w-fit px-2 py-0.5 rounded-full bg-black text-white text-[11px] font-bold uppercase tracking-wide">
-                          Prossima apertura · {club.openingYear}
-                        </span>
-                      )}
-                    </div>
+                      <span className="font-bold text-white">{club.name}</span>
+                    </span>
+                    {club.comingSoon && (
+                      <span className="ml-[30px] mt-1.5 w-fit px-2 py-0.5 rounded-full bg-white text-brand-orange text-[11px] font-bold uppercase tracking-wide">
+                        Prossima apertura · {club.openingYear}
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}

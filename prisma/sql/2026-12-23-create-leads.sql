@@ -1,4 +1,4 @@
--- Tabella lead (lista Founder sedi in arrivo).
+-- Tabella lead ("I primi", sedi in arrivo).
 -- Equivalente al model `leads` in prisma/schema.prisma.
 -- Solo additivo: crea una tabella nuova, non tocca le esistenti.
 -- Esecuzione: npx prisma db execute --file prisma/sql/2026-12-23-create-leads.sql

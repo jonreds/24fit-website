@@ -42,8 +42,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div
             style={{
               display: "flex",
-              background: "black",
-              color: "white",
+              background: "white",
+              color: "#F6A21C",
               fontSize: 30,
               fontWeight: 700,
               padding: "14px 28px",

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ClubPageProps): Promise<Metad
 
   if (club.comingSoon) {
     const title = `${club.name} — Prossima apertura ${club.openingYear}`;
-    const description = `Nuovo club 24FIT a ${club.city}, aperto 24/7. Entra gratis nella lista Founder: accesso prioritario e condizioni riservate ai primi iscritti.`;
+    const description = `Nuovo club 24FIT a ${club.city}, aperto 24/7. Lascia il tuo contatto ed entra gratis tra i primi: accesso prioritario e condizioni riservate a chi si iscrive per primo.`;
     const url = `https://24fit.it/palestre/${club.slug}`;
     return {
       title: { absolute: title },

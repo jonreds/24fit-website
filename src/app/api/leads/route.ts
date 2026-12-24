@@ -28,7 +28,7 @@ function badRequest(error: string, field?: string) {
   return NextResponse.json({ success: false, error, field }, { status: 400 });
 }
 
-// POST /api/leads — iscrizione alla lista Founder di una sede in arrivo
+// POST /api/leads — iscrizione a "I primi" di una sede in arrivo
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -108,10 +108,10 @@ export async function POST(request: Request) {
       from: "24FIT <noreply@24fit.it>",
       to: NOTIFICATION_EMAIL,
       replyTo: email,
-      subject: `Nuovo iscritto lista Founder ${sede.city} - ${nome}`,
+      subject: `Nuovo iscritto "I primi" ${sede.city} - ${nome}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #FFCF02;">Nuovo iscritto alla lista Founder · ${escapeHtml(sede.name)}</h2>
+          <h2 style="color: #FFCF02;">Nuovo iscritto a "I primi" · ${escapeHtml(sede.name)}</h2>
           <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p><strong>Nome:</strong> ${escapeHtml(nome)}</p>
             <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>

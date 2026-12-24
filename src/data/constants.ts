@@ -132,7 +132,7 @@ export const ALL_CLUBS: Club[] = [
       lng: 0,
     },
     features: [],
-    images: [],
+    images: ["/images/clubs/viadana.jpg"],
     comingSoon: true,
     openingYear: "2027",
   },

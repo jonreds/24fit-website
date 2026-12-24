@@ -12,6 +12,7 @@
   --brand: #FFCF02;
   --brand-dark: #E5BA02;
   --brand-light: #FFE066;
+  --brand-orange: #F6A21C;
 
   /* Neutrals */
   --black: #000000;
@@ -42,6 +43,7 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-light: var(--brand-light);
+  --color-brand-orange: var(--brand-orange);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);

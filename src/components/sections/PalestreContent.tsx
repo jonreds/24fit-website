@@ -27,7 +27,7 @@ function ComingSoonCard({ club }: { club: Club }) {
         <span className="relative text-white font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
           {club.city}
         </span>
-        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black text-white text-xs sm:text-sm font-bold uppercase">
+        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white text-brand-orange text-xs sm:text-sm font-bold uppercase">
           Prossima apertura · {club.openingYear}
         </div>
       </div>
@@ -48,7 +48,7 @@ function ComingSoonCard({ club }: { club: Club }) {
           />
         </div>
         <div className="mt-4 pt-4 border-t border-gray-200 text-sm font-bold uppercase text-black">
-          Entra nella lista Founder →
+          Entra tra i primi →
         </div>
       </div>
     </Link>
