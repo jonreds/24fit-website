@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -121,33 +122,48 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
       {/* HIGHLIGHTS */}
       <section className="bg-white">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="uppercase">
-              Allenati <span className="text-[var(--brand)]">senza orari</span>
-            </h2>
-            <p className="text-gray-600 text-lg mt-4">
-              A {city} arriva una palestra 24FIT: sempre aperta, zero code, zero scuse.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HIGHLIGHTS.map((item, index) => (
+          {club.pagePhoto ? (
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <motion.div
-                key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-gray-50 rounded-2xl p-6"
+                transition={{ duration: 0.5 }}
+                className="relative aspect-[4/3] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(0,0,0,0.25)]"
               >
-                <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white flex items-center justify-center mb-4">
-                  <item.icon size={22} />
-                </div>
-                <h3 className="!text-lg xl:!text-xl !leading-tight font-bold uppercase mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.text}</p>
+                <Image
+                  src={club.pagePhoto}
+                  alt={`Si entra in 24FIT ${city}`}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </motion.div>
-            ))}
-          </div>
+              <div>
+                <div className="mb-8">
+                  <h2 className="uppercase">
+                    Allenati <span className="text-[var(--brand)]">senza orari</span>
+                  </h2>
+                  <p className="text-gray-600 text-lg mt-4">
+                    A {city} arriva una palestra 24FIT: sempre aperta, zero code, zero scuse.
+                  </p>
+                </div>
+                <HighlightCards className="grid sm:grid-cols-2 gap-4" />
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="text-center max-w-2xl mx-auto mb-12">
+                <h2 className="uppercase">
+                  Allenati <span className="text-[var(--brand)]">senza orari</span>
+                </h2>
+                <p className="text-gray-600 text-lg mt-4">
+                  A {city} arriva una palestra 24FIT: sempre aperta, zero code, zero scuse.
+                </p>
+              </div>
+              <HighlightCards className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" />
+            </>
+          )}
         </div>
       </section>
 
@@ -231,6 +247,29 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
         </div>
       </section>
     </>
+  );
+}
+
+function HighlightCards({ className }: { className: string }) {
+  return (
+    <div className={className}>
+      {HIGHLIGHTS.map((item, index) => (
+        <motion.div
+          key={item.title}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: index * 0.08 }}
+          className="bg-gray-50 rounded-2xl p-6"
+        >
+          <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white flex items-center justify-center mb-4">
+            <item.icon size={22} />
+          </div>
+          <h3 className="!text-lg xl:!text-xl !leading-tight font-bold uppercase mb-2">{item.title}</h3>
+          <p className="text-gray-600 text-sm">{item.text}</p>
+        </motion.div>
+      ))}
+    </div>
   );
 }
 

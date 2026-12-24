@@ -67,7 +67,7 @@ export function ClubsPreview() {
                   {club.comingSoon ? (
                     <>
                       <div className="relative w-full h-full bg-[var(--brand)] flex items-center justify-center overflow-hidden">
-                        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-6 text-[7rem] leading-none font-black text-[#f6a21c]/40 select-none">
+                        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-6 text-[7rem] leading-none font-black text-brand-orange/40 select-none">
                           {club.openingYear}
                         </span>
                         <span className="relative text-white font-black uppercase text-4xl md:text-5xl tracking-tight group-hover:scale-105 transition-transform duration-500">

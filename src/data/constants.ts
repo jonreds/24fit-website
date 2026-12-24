@@ -2,6 +2,9 @@
 // 24FIT DATA CONSTANTS
 // ═══════════════════════════════════════════════════════════════
 
+/** Arancione brand per i contesti senza CSS (es. immagini OG). Deve coincidere con --brand-orange in globals.css */
+export const BRAND_ORANGE = "#F6A21C";
+
 export interface Club {
   id: string;
   slug: string;
@@ -25,6 +28,8 @@ export interface Club {
   comingSoon?: boolean;
   /** Apertura prevista, SOLO l'anno (es. "2027"). Mai mese, stagione o data precisa. */
   openingYear?: string;
+  /** Foto grande nella pagina "prossima apertura" (accanto a "Allenati senza orari") */
+  pagePhoto?: string;
 }
 
 export interface Plan {

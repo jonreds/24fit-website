@@ -21,7 +21,7 @@ function ComingSoonCard({ club }: { club: Club }) {
       className="group flex flex-col h-full bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow"
     >
       <div className="relative aspect-video overflow-hidden bg-[var(--brand)] flex items-center justify-center">
-        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-8 text-[8rem] md:text-[10rem] leading-none font-black text-[#f6a21c]/40 select-none">
+        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-8 text-[8rem] md:text-[10rem] leading-none font-black text-brand-orange/40 select-none">
           {club.openingYear}
         </span>
         <span className="relative text-white font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">

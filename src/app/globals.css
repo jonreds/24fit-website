@@ -12,7 +12,9 @@
   --brand: #FFCF02;
   --brand-dark: #E5BA02;
   --brand-light: #FFE066;
+  /* Arancione brand: UNICO valore in tutto il sito. Non usare altri arancioni. */
   --brand-orange: #F6A21C;
+  --brand-orange-dark: color-mix(in srgb, var(--brand-orange) 88%, #000);
 
   /* Neutrals */
   --black: #000000;
@@ -44,6 +46,7 @@
   --color-brand-dark: var(--brand-dark);
   --color-brand-light: var(--brand-light);
   --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-dark: var(--brand-orange-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -146,10 +149,10 @@ h3 {
 }
 
 .btn-orange:hover {
-  background: #E08F0C;
+  background: var(--brand-orange-dark);
   color: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(246, 162, 28, 0.4);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--brand-orange) 40%, transparent);
 }
 
 .btn-secondary {
