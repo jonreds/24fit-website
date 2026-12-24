@@ -8,14 +8,14 @@ export function NewOpening() {
   if (COMING_SOON_CLUBS.length === 0) return null;
 
   return (
-    <section id="nuova-apertura" className="bg-[var(--brand)] !py-14 md:!py-20">
+    <section id="nuova-apertura" className="bg-white !py-14 md:!py-20">
       <div className="container space-y-8">
         {COMING_SOON_CLUBS.map((club) => {
           const image = club.images[0];
           return (
             <div
               key={club.id}
-              className={`bg-white rounded-3xl overflow-hidden shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] grid ${
+              className={`bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18),0_4px_16px_rgba(0,0,0,0.06)] grid ${
                 image ? "lg:grid-cols-2" : ""
               }`}
             >
@@ -48,7 +48,7 @@ export function NewOpening() {
                   Un nuovo club 24FIT, aperto 24/7. Lascia il tuo contatto e sii tra i primi ad allenarti.
                 </p>
 
-                <Link href={`/palestre/${club.slug}`} className="btn btn-dark mt-8 w-full sm:w-auto !px-6 sm:!px-10 text-center">
+                <Link href={`/palestre/${club.slug}`} className="btn btn-orange mt-8 w-full sm:w-auto !px-6 sm:!px-10 text-center">
                   Entra tra i primi
                   <ArrowRight size={18} />
                 </Link>

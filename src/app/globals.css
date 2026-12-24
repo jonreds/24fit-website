@@ -140,6 +140,18 @@ h3 {
   box-shadow: 0 10px 30px rgba(255, 207, 2, 0.4);
 }
 
+.btn-orange {
+  background: var(--brand-orange);
+  color: var(--white);
+}
+
+.btn-orange:hover {
+  background: #E08F0C;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(246, 162, 28, 0.4);
+}
+
 .btn-secondary {
   background: transparent;
   color: var(--white);
