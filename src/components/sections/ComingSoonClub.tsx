@@ -120,7 +120,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="uppercase">
-              Allenati <span className="inline-block bg-[var(--brand)] text-gray-900 px-2 md:px-3 rounded-xl">senza orari</span>
+              Allenati <span className="text-[var(--brand)]">senza orari</span>
             </h2>
             <p className="text-gray-600 text-lg mt-4">
               A {city} arriva una palestra 24FIT: sempre aperta, zero code, zero scuse.
@@ -137,7 +137,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
                 transition={{ duration: 0.4, delay: index * 0.08 }}
                 className="bg-gray-50 rounded-2xl p-6"
               >
-                <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-gray-900 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white flex items-center justify-center mb-4">
                   <item.icon size={22} />
                 </div>
                 <h3 className="text-lg font-bold uppercase mb-2">{item.title}</h3>
@@ -153,14 +153,14 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand)] text-gray-900 text-sm font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase tracking-wider mb-6">
                 <Crown size={16} />
                 Lista Founder
               </div>
               <h2 className="text-gray-900 uppercase mb-6">
                 I primi a entrare.
                 <br />
-                <span className="inline-block bg-[var(--brand)] text-gray-900 px-2 md:px-3 rounded-xl mt-2">Sempre.</span>
+                <span className="text-[var(--brand)]">Sempre.</span>
               </h2>
               <p className="text-gray-600 text-lg mb-8">
                 Lascia il tuo contatto ed entra nella lista Founder di 24FIT {city}. Prima dell&apos;apertura
@@ -169,7 +169,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
               <ul className="space-y-4">
                 {FOUNDER_PERKS.map((perk) => (
                   <li key={perk} className="flex items-center gap-3 font-semibold text-gray-900">
-                    <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--brand)] text-gray-900 flex items-center justify-center">
+                    <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--brand)] text-white flex items-center justify-center">
                       <Check size={14} strokeWidth={3} />
                     </span>
                     {perk}
@@ -187,7 +187,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
       <section className="bg-white">
         <div className="container max-w-3xl">
           <h2 className="uppercase text-center mb-10">
-            Domande <span className="inline-block bg-[var(--brand)] text-gray-900 px-2 md:px-3 rounded-xl">veloci</span>
+            Domande <span className="text-[var(--brand)]">veloci</span>
           </h2>
           <div className="space-y-4">
             {faqs.map((faq) => (
@@ -220,7 +220,7 @@ export function ComingSoonClub({ club }: ComingSoonClubProps) {
           </div>
 
           <div className="text-center mt-12">
-            <a href="#lista-founder" className="btn btn-dark">
+            <a href="#lista-founder" className="btn btn-primary">
               Entra nella lista Founder
               <ArrowRight size={18} />
             </a>
@@ -300,15 +300,15 @@ function FounderForm({ sede }: { sede: string }) {
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[var(--brand)] text-gray-900 rounded-3xl p-8 md:p-10 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)]"
+        className="bg-[var(--brand)] text-white rounded-3xl p-8 md:p-10 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)]"
         role="status"
       >
-        <div className="w-16 h-16 rounded-full bg-white text-gray-900 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-white text-[var(--brand)] flex items-center justify-center mx-auto mb-6">
           <PartyPopper size={30} />
         </div>
-        <h3 className="text-gray-900 uppercase text-3xl font-black mb-3">Sei dentro.</h3>
-        <p className="text-gray-900 text-lg font-semibold">Ti avvisiamo prima di tutti.</p>
-        <p className="text-gray-800 mt-4">Benvenuto nella lista Founder. Ci vediamo in palestra.</p>
+        <h3 className="text-white uppercase text-3xl font-black mb-3">Sei dentro.</h3>
+        <p className="text-white text-lg font-semibold">Ti avvisiamo prima di tutti.</p>
+        <p className="text-white/90 mt-4">Benvenuto nella lista Founder. Ci vediamo in palestra.</p>
       </motion.div>
     );
   }
@@ -420,7 +420,7 @@ function FounderForm({ sede }: { sede: string }) {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn btn-primary !text-gray-900 w-full mt-6 !px-4 sm:!px-10 !text-[13px] sm:!text-[0.9375rem] !tracking-[0.03em] sm:!tracking-[0.05em] disabled:opacity-70 disabled:cursor-wait"
+        className="btn btn-primary w-full mt-6 !px-4 sm:!px-10 !text-[13px] sm:!text-[0.9375rem] !tracking-[0.03em] sm:!tracking-[0.05em] disabled:opacity-70 disabled:cursor-wait"
       >
         {status === "loading" ? (
           <>

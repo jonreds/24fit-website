@@ -30,7 +30,7 @@ export function NewOpening() {
                 </span>
                 <h2 className="text-gray-900 uppercase mt-5 mb-4">
                   {club.city} ·{" "}
-                  <span className="inline-block bg-[var(--brand)] text-gray-900 px-2 md:px-3 rounded-xl">{club.openingYear}</span>
+                  <span className="inline-block bg-[var(--brand)] text-white px-2 md:px-3 rounded-xl">{club.openingYear}</span>
                 </h2>
                 <p className="flex items-center gap-2 text-gray-900 font-semibold mb-3">
                   <MapPin size={18} className="shrink-0" />

@@ -24,7 +24,7 @@ function ComingSoonCard({ club }: { club: Club }) {
         <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-8 text-[8rem] md:text-[10rem] leading-none font-black text-[#f6a21c]/40 select-none">
           {club.openingYear}
         </span>
-        <span className="relative text-gray-900 font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
+        <span className="relative text-white font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
           {club.city}
         </span>
         <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black text-white text-xs sm:text-sm font-bold uppercase">
