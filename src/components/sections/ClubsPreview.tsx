@@ -66,12 +66,15 @@ export function ClubsPreview() {
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4">
                   {club.comingSoon ? (
                     <>
-                      <div className="w-full h-full bg-black flex items-center justify-center">
-                        <span className="text-[var(--brand)] font-black uppercase text-4xl md:text-5xl tracking-tight group-hover:scale-105 transition-transform duration-500">
+                      <div className="relative w-full h-full bg-[var(--brand)] flex items-center justify-center overflow-hidden">
+                        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-6 text-[7rem] leading-none font-black text-[#f6a21c]/40 select-none">
+                          {club.openingYear}
+                        </span>
+                        <span className="relative text-gray-900 font-black uppercase text-4xl md:text-5xl tracking-tight group-hover:scale-105 transition-transform duration-500">
                           {club.city}
                         </span>
                       </div>
-                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase">
+                      <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black text-white text-xs font-bold uppercase">
                         Prossima apertura · {club.openingYear}
                       </div>
                     </>

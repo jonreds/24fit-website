@@ -20,11 +20,14 @@ function ComingSoonCard({ club }: { club: Club }) {
       href={`/palestre/${club.slug}`}
       className="group flex flex-col h-full bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow"
     >
-      <div className="relative aspect-video overflow-hidden bg-black flex items-center justify-center">
-        <span className="text-[var(--brand)] font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
+      <div className="relative aspect-video overflow-hidden bg-[var(--brand)] flex items-center justify-center">
+        <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-8 text-[8rem] md:text-[10rem] leading-none font-black text-[#f6a21c]/40 select-none">
+          {club.openingYear}
+        </span>
+        <span className="relative text-gray-900 font-black uppercase text-5xl md:text-6xl tracking-tight group-hover:scale-105 transition-transform duration-500">
           {club.city}
         </span>
-        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-[var(--brand)] text-white text-sm font-bold uppercase">
+        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black text-white text-xs sm:text-sm font-bold uppercase">
           Prossima apertura · {club.openingYear}
         </div>
       </div>
